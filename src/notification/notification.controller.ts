@@ -6,42 +6,51 @@ import { SendNotificationToAllUsersDto } from './dto/send-notification.dto';
 export class NotificationController {
   constructor(private notificationService: NotificationService) {}
 
+  // OPTIONAL: if not used anywhere, you can safely stub this too
   @Post('send')
   async sendNotification() {
-    return this.notificationService.sendNotification();
+    // Push notifications disabled – pretend success
+    return {
+      success: true,
+      message: 'Push notification feature disabled in this build.',
+    };
   }
 
-  //send notification to all users
+  // send notification to all users (used by "Send Notification" page)
   @Post('push/all-users')
-  async sendPushNotificationToAllUsers(
-    @Body() data: SendNotificationToAllUsersDto,
-  ) {
-    return this.notificationService.sendPushNotificationToAllUsers(data);
+  pushAllUsers(@Body() dto: any) {
+    // Push notifications disabled – pretend success
+    return {
+      success: true,
+      message: 'Push notification feature disabled in this build.',
+    };
   }
 
-  //get notification for user
+  // get notification for user
   @Get('user/:id')
   async getNotificationForUser(@Param('id') userId: string) {
     return this.notificationService.getNotificationForUserAndBroker(userId);
   }
-  //mark notification as read
+
+  // mark notification as read
   @Put('read/:id')
   async markNotificationAsRead(@Param('id') id: string) {
     return this.notificationService.markNotificationAsRead(id);
   }
-  //mark notification as read
+
+  // mark all notifications as read
   @Put('read/all/:id')
   async markAllNotificationAsRead(@Param('id') id: string) {
     return this.notificationService.markAllNotificationAsRead(id);
   }
 
-  //admin dashboard brokers
+  // admin dashboard brokers
   @Get('dashboard/user/:id')
   async getLatestNotificationForDahboard(@Param('id') userId: string) {
     return this.notificationService.getLatestNotificationForDahboard(userId);
   }
 
-  //admin dashboard admin
+  // admin dashboard admin
   @Get('dashboard/admin/:id')
   async getLatestNotificationForAdminDahboard(@Param('id') userId: string) {
     return this.notificationService.getLatestNotificationForAdminDahboard(
@@ -49,7 +58,7 @@ export class NotificationController {
     );
   }
 
-  //get all notifications for broker and user
+  // get all notifications for broker and user
   @Get('user/all/:id')
   async getAllNotificationForBrokerAndUser(
     @Query('page') page = 1,
@@ -63,7 +72,7 @@ export class NotificationController {
     );
   }
 
-  //get all notifications for admin
+  // get all notifications for admin
   @Get('admin/all/:id')
   async getAllNotificationForAdmin(
     @Query('page') page = 1,
